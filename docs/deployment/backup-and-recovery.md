@@ -69,7 +69,7 @@ reachable at 03:00. After that:
   `-a` anyway, pull the image again.
 - **Mirror or internal registry:** set `BACKUP_HELPER_IMAGE` in `/srv/afry_lms/.env` to the
   same image in your registry. Copy it with `docker buildx imagetools create --tag
-  myregistry.example.com/library/alpine:3.24 alpine:3.24@sha256:<digest>`, which keeps both
+  myregistry.example.com/library/alpine:3.25 alpine:3.25@sha256:<digest>`, which keeps both
   architectures and the digest, so you can keep the `@sha256:` part.
 - **No internet on the host:** on a machine that has it, pull the image for the server's
   architecture, give it a tag, and save it. `docker save` does not keep the digest, so

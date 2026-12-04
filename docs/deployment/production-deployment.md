@@ -1085,6 +1085,8 @@ while `JWT_SECRET`, `FILE_TOKEN_SECRET` or `SCORM_CONTEXT_SECRET` is missing.
 | `INACTIVITY_PERIOD_MIN_DAYS` | `90` | Shortest period without a sign-in after which a super-user may have inactive accounts disabled or deleted, under **System > Data Lifecycle Policies**. A stored period below it is treated as this value |
 | `MANUAL_PURGE_ENABLED` | `true` | `false` removes **Purge all now** from **System > Data Lifecycle Policies** |
 | `SSO_ENABLED` | `false` | `true` makes **System > Sign-In Policies > Single sign-on** available, for sign-in with Microsoft Entra ID. A super-user switches it on there. Needs `SMTP_ENCRYPTION_KEY` ⁶ |
+| `CLASSIFICATION_ENABLED` | `false` | `true` makes classification of trainings, programs and groups mandatory (confidentiality, export control, jurisdiction) and enforces the rules between them. A super-user maintains the levels under **System > Classification levels** |
+| `PHYSICAL_LOCATION_ENABLED` | `false` | `true` makes **Physical location** mandatory on every organization and asks everyone to declare the country they are in after each sign-in (password or Microsoft). A session reaches nothing until the declaration matches the home organization's country; a mismatch ends it. Set every organization's country before switching it on: until then its members cannot sign in |
 | `SESSION_LIFETIME_HOURS` | `12` | How long a sign-in lasts, 1 to 720 hours. Default for **System > Sign-In Policies > Sessions**, where a value set wins |
 | `SESSION_IDLE_MINUTES` | `60` | Minutes without activity before someone is signed out. `0` turns it off, otherwise 5 to 1440. Default for the same page |
 | `*_CPUS`, `*_MEMORY` | see table | Container limits. See [Resource limits](#resource-limits) |
