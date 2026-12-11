@@ -981,7 +981,10 @@ Assume whoever has it can use it, and skip the overlap:
 Without it the backend cannot check a code, and the two ways to carry on anyway are to lock
 everyone out or to let them in on a password alone, so it does neither: it refuses to start
 (see [Startup checks](#startup-checks)), and the log says which of a policy, an organization
-and enrolled users depends on the key. In order of preference:
+and enrolled users depends on the key. While single sign-on is switched on, the policy and the
+organizations are not read and only enrolled super-users and users allowed a password count;
+switching single sign-on off is refused while the key is missing and something would then
+depend on it (#739). In order of preference:
 
 1. **Restore the key** from wherever `.env` is backed up. Nothing else is needed.
 2. **The key is gone for good, and people should set it up again.** Set a new
